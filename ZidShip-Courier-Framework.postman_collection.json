@@ -1,0 +1,495 @@
+{
+  "info": {
+    "name": "ZidShip Courier Framework API",
+    "description": "Complete API collection for testing the ZidShip Courier Framework with SMSA and Aramex integrations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "apiPrefix",
+      "value": "/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "waybillNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "trackingNumber",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Check",
+      "item": [
+        {
+          "name": "Application Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/health/check",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "health", "check"]
+            },
+            "description": "Check if the application is running and healthy"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📦 Couriers",
+      "item": [
+        {
+          "name": "List All Couriers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers"]
+            },
+            "description": "Get list of all available couriers (SMSA, Aramex)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get SMSA Courier Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/SMSA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "SMSA"]
+            },
+            "description": "Get SMSA courier capabilities and features"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Aramex Courier Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/ARAMEX",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "ARAMEX"]
+            },
+            "description": "Get Aramex courier capabilities and features"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Couriers by Feature - Express",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/feature/express",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "feature", "express"]
+            },
+            "description": "Get all couriers that support express delivery"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Couriers by Feature - International",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/feature/international",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "feature", "international"]
+            },
+            "description": "Get all couriers that support international shipping"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Couriers by Feature - COD",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/feature/cod",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "feature", "cod"]
+            },
+            "description": "Get all couriers that support Cash on Delivery"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Best Courier - International Express",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"features\": [\"express\", \"international\"],\n  \"senderCountry\": \"US\",\n  \"recipientCountry\": \"GB\",\n  \"weight\": 2.5,\n  \"priority\": \"EXPRESS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/best",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "best"]
+            },
+            "description": "Get best courier for international express shipment (should return Shipbox)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Best Courier - MENA COD",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"features\": [\"cod\", \"saturday_delivery\"],\n  \"senderCountry\": \"AE\",\n  \"recipientCountry\": \"SA\",\n  \"weight\": 1.5,\n  \"priority\": \"STANDARD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/best",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "best"]
+            },
+            "description": "Get best courier for MENA region COD shipment (should return Aramex)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Best Courier - Saudi Domestic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"features\": [\"cod\", \"insurance\"],\n  \"senderCountry\": \"SA\",\n  \"recipientCountry\": \"SA\",\n  \"weight\": 0.5,\n  \"priority\": \"STANDARD\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/couriers/best",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "couriers", "best"]
+            },
+            "description": "Get best courier for Saudi domestic shipment (should return SMSA)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "📮 Shipments",
+      "item": [
+        {
+          "name": "Create Shipment - Auto Courier Selection",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+              "exec": [
+                "// Log the generated reference number",
+                "console.log('📦 Using Postman random reference: AUTO-{{$randomInt}}');"
+              ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.success && response.data.waybillNumber) {",
+                  "        pm.collectionVariables.set('waybillNumber', response.data.waybillNumber);",
+                  "        pm.collectionVariables.set('trackingNumber', response.data.trackingNumber);",
+                  "        console.log('Waybill Number:', response.data.waybillNumber);",
+                  "        console.log('Selected Courier:', response.data.courierProvider || 'Auto-selected');",
+                  "        console.log('Service Type:', response.data.serviceType || 'N/A');",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"referenceNumber\": \"AUTO-INTL-{{$randomInt}}\",\n  \"sender\": {\n    \"name\": \"Ahmed Al-Rashid\",\n    \"company\": \"Al-Rashid Trading Co.\",\n    \"addressLine1\": \"King Fahd Road, Building 123\",\n    \"addressLine2\": \"Office 456\",\n    \"city\": \"Riyadh\",\n    \"state\": \"Riyadh Province\",\n    \"postalCode\": \"12345\",\n    \"country\": \"SA\",\n    \"phone\": \"+966501234567\",\n    \"email\": \"ahmed@alrashid.com\",\n    \"idNo\": \"1234567890\",\n    \"poBox\": \"12345\"\n  },\n  \"recipient\": {\n    \"name\": \"Sara Al-Mansouri\",\n    \"company\": \"Al-Mansouri Group\",\n    \"addressLine1\": \"Prince Mohammed bin Abdulaziz Street\",\n    \"addressLine2\": \"Tower 789, Floor 10\",\n    \"city\": \"Jeddah\",\n    \"state\": \"Makkah Province\",\n    \"postalCode\": \"54321\",\n    \"country\": \"SA\",\n    \"phone\": \"+966509876543\",\n    \"email\": \"sara@almansouri.com\",\n    \"idNo\": \"0987654321\",\n    \"poBox\": \"54321\"\n  },\n  \"package\": {\n    \"weight\": 2.5,\n    \"length\": 30,\n    \"width\": 25,\n    \"height\": 15,\n    \"description\": \"Electronics and documents\",\n    \"value\": 1500,\n    \"currency\": \"SAR\"\n  },\n  \"priority\": \"EXPRESS\",\n  \"specialInstructions\": \"Handle with care - fragile items\",\n  \"codAmount\": 500,\n  \"codCurrency\": \"SAR\",\n  \"preferredDeliveryDate\": \"2024-01-15\",\n  \"insuranceAmount\": 1500,\n  \"homeDelivery\": 1,\n  \"returnRequired\": 0,\n  \"metadata\": {\n    \"orderId\": \"ORD-2024-001\",\n    \"customerId\": \"CUST-12345\",\n    \"insuranceRequired\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments"]
+            },
+            "description": "Create a shipment and let the service automatically select the best courier based on origin, destination, weight, and requirements. No courierProvider specified - service will choose SMSA for domestic Saudi or Aramex for international."
+          },
+          "response": []
+        },
+        {
+          "name": "Create International Shipment - Auto Selection",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Log the generated reference number",
+                  "console.log('🌍 Using Postman random reference: AUTO-INTL-{{$randomInt}}');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.success && response.data.waybillNumber) {",
+                  "        pm.collectionVariables.set('waybillNumber', response.data.waybillNumber);",
+                  "        pm.collectionVariables.set('trackingNumber', response.data.trackingNumber);",
+                  "        console.log('International Waybill Number:', response.data.waybillNumber);",
+                  "        console.log('Selected Courier:', response.data.courierProvider || 'Auto-selected');",
+                  "        console.log('Service Type:', response.data.serviceType || 'N/A');",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"referenceNumber\": \"AUTO-INTL-{{$randomInt}}\",\n  \"sender\": {\n    \"name\": \"Mohammed Al-Zahra\",\n    \"company\": \"Zahra Trading LLC\",\n    \"addressLine1\": \"Sheikh Zayed Road, Tower 1\",\n    \"addressLine2\": \"Suite 200\",\n    \"city\": \"Dubai\",\n    \"state\": \"Dubai\",\n    \"postalCode\": \"12345\",\n    \"country\": \"AE\",\n    \"phone\": \"+971501234567\",\n    \"email\": \"mohammed@zahra.ae\"\n  },\n  \"recipient\": {\n    \"name\": \"Fatima Al-Rashid\",\n    \"company\": \"Rashid Enterprises\",\n    \"addressLine1\": \"King Fahd Road, Building 456\",\n    \"addressLine2\": \"Office 789\",\n    \"city\": \"Riyadh\",\n    \"state\": \"Riyadh Province\",\n    \"postalCode\": \"54321\",\n    \"country\": \"SA\",\n    \"phone\": \"+966509876543\",\n    \"email\": \"fatima@rashid.sa\"\n  },\n  \"package\": {\n    \"weight\": 3.2,\n    \"length\": 40,\n    \"width\": 30,\n    \"height\": 20,\n    \"description\": \"Electronics and accessories\",\n    \"value\": 2500,\n    \"currency\": \"USD\"\n  },\n  \"priority\": \"EXPRESS\",\n  \"specialInstructions\": \"Express delivery - Saturday delivery required\",\n  \"codAmount\": 1200,\n  \"codCurrency\": \"USD\",\n  \"metadata\": {\n    \"orderId\": \"ORD-2024-002\",\n    \"customerId\": \"CUST-67890\",\n    \"insuranceRequired\": true,\n    \"saturdayDelivery\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments"]
+            },
+            "description": "Create an international shipment (UAE to Saudi Arabia) and let the service automatically select Aramex as the best courier for international express delivery."
+          },
+          "response": []
+        },
+        {
+          "name": "Track Shipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments/{{waybillNumber}}/track",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments", "{{waybillNumber}}", "track"]
+            },
+            "description": "Track any shipment status and events (works for both SMSA and Aramex)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Shipment Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments/{{waybillNumber}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments", "{{waybillNumber}}"]
+            },
+            "description": "Get detailed information about any shipment (works for both SMSA and Aramex)"
+          },
+          "response": []
+        },
+        {
+          "name": "Print Shipment Label",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments/{{waybillNumber}}/label",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments", "{{waybillNumber}}", "label"]
+            },
+            "description": "Get the shipping label for any shipment (works for both SMSA and Aramex)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Shipment Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments/{{waybillNumber}}/events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments", "{{waybillNumber}}", "events"]
+            },
+            "description": "Get all tracking events for any shipment (works for both SMSA and Aramex)"
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Shipment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Customer requested cancellation\",\n  \"refundRequested\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments/{{waybillNumber}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments", "{{waybillNumber}}"]
+            },
+            "description": "Cancel any shipment (works for both SMSA and Aramex)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "🧪 Error Testing",
+      "item": [
+        {
+          "name": "Create Shipment - Invalid Courier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"referenceNumber\": \"ERROR-TEST-001\",\n  \"courierProvider\": \"INVALID_COURIER\",\n  \"sender\": {\n    \"name\": \"Test Sender\",\n    \"addressLine1\": \"123 Test St\",\n    \"city\": \"Test City\",\n    \"postalCode\": \"12345\",\n    \"country\": \"US\",\n    \"phone\": \"+1234567890\"\n  },\n  \"recipient\": {\n    \"name\": \"Test Recipient\",\n    \"addressLine1\": \"456 Test Ave\",\n    \"city\": \"Test City\",\n    \"postalCode\": \"54321\",\n    \"country\": \"US\",\n    \"phone\": \"+1234567890\"\n  },\n  \"package\": {\n    \"weight\": 1.0,\n    \"length\": 10,\n    \"width\": 10,\n    \"height\": 10\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments"]
+            },
+            "description": "Test error handling with invalid courier provider"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Shipment - Validation Error",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"referenceNumber\": \"ERROR-TEST-002\",\n  \"courierProvider\": \"SMSA\",\n  \"sender\": {\n    \"name\": \"Test Sender\",\n    \"addressLine1\": \"123 Test St\",\n    \"city\": \"Test City\",\n    \"postalCode\": \"12345\",\n    \"country\": \"US\",\n    \"phone\": \"+1234567890\"\n  },\n  \"recipient\": {\n    \"name\": \"Test Recipient\",\n    \"addressLine1\": \"456 Test Ave\",\n    \"city\": \"Test City\",\n    \"postalCode\": \"54321\",\n    \"country\": \"US\",\n    \"phone\": \"+1234567890\"\n  },\n  \"package\": {\n    \"weight\": 50.0,\n    \"length\": 200,\n    \"width\": 200,\n    \"height\": 200\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments"]
+            },
+            "description": "Test validation error with overweight/oversized package for SMSA"
+          },
+          "response": []
+        },
+        {
+          "name": "Track Non-existent Shipment",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/shipments/INVALID123/track",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "shipments", "INVALID123", "track"]
+            },
+            "description": "Test error handling for non-existent shipment tracking"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set timestamp for unique reference numbers",
+          "const timestamp = new Date().getTime();",
+          "pm.collectionVariables.set('timestamp', timestamp);"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Global test script for all requests",
+          "pm.test('Response time is less than 5000ms', function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+          "});",
+          "",
+          "pm.test('Response has success field', function () {",
+          "    const jsonData = pm.response.json();",
+          "    pm.expect(jsonData).to.have.property('success');",
+          "});",
+          "",
+          "// Log response for debugging",
+          "console.log('Response Status:', pm.response.status);",
+          "console.log('Response Time:', pm.response.responseTime + 'ms');"
+        ]
+      }
+    }
+  ]
+}
+
